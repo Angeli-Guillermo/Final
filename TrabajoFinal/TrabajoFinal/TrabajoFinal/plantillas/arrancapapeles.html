@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Arranca Papeles · Collage Analógico</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        :root {
+            --cream: #f5f0e8;
+            --warm-white: #faf7f2;
+            --terracotta: #c4704a;
+            --sage: #7a8c6e;
+            --burgundy: #6b2d3e;
+            --dark-brown: #2c1810;
+            --gold: #c9a84c;
+            --light-sage: #e8ede4;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--cream);
+            color: var(--dark-brown);
+            font-family: 'Lato', sans-serif;
+        }
+
+        /* ── NAV ── */
+        nav {
+            background: var(--warm-white);
+            border-bottom: 1px solid #e0d8cc;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 0.8rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--burgundy);
+            text-decoration: none;
+            letter-spacing: 0.05em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-brown);
+            font-size: 0.85rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover { color: var(--terracotta); }
+
+        /* ── HERO PROFILE ── */
+        .profile-hero {
+            background: var(--warm-white);
+            padding: 3rem 1.5rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid #e0d8cc;
+        }
+
+        .profile-avatar {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--terracotta);
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--terracotta), var(--gold), var(--sage));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.8rem;
+            margin: 0 auto 1rem;
+        }
+
+        .profile-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--burgundy);
+            margin-bottom: 0.3rem;
+        }
+
+        .profile-handle {
+            color: var(--terracotta);
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+            letter-spacing: 0.05em;
+        }
+
+        .profile-stats {
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+            margin: 1rem 0 1.2rem;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            display: block;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--burgundy);
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: #7a6e62;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        .profile-bio {
+            max-width: 480px;
+            margin: 0 auto 1.5rem;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #4a3f35;
+        }
+
+        .profile-buttons {
+            display: flex;
+            gap: 0.8rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary-custom {
+            background: var(--terracotta);
+            color: white;
+            border: none;
+            padding: 0.65rem 1.6rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.2s, transform 0.1s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .btn-primary-custom:hover {
+            background: #b0603c;
+            transform: translateY(-1px);
+        }
+
+        .btn-outline-custom {
+            background: transparent;
+            color: var(--burgundy);
+            border: 1.5px solid var(--burgundy);
+            padding: 0.65rem 1.6rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .btn-outline-custom:hover {
+            background: var(--burgundy);
+            color: white;
+        }
+
+        /* ── SECTION TITLES ── */
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: var(--burgundy);
+            text-align: center;
+            margin-bottom: 0.4rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #7a6e62;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+        }
+
+        .section-divider {
+            width: 50px;
+            height: 2px;
+            background: var(--terracotta);
+            margin: 0.5rem auto 1rem;
+        }
+
+        /* ── CATEGORIES ── */
+        .categories {
+            padding: 2.5rem 1.5rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .cat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 1rem;
+        }
+
+        .cat-card {
+            background: var(--warm-white);
+            border: 1px solid #e0d8cc;
+            border-radius: 10px;
+            padding: 1.4rem 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            color: var(--dark-brown);
+        }
+
+        .cat-card:hover {
+            border-color: var(--terracotta);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(196, 112, 74, 0.15);
+        }
+
+        .cat-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .cat-name {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--burgundy);
+            display: block;
+        }
+
+        .cat-count {
+            font-size: 0.78rem;
+            color: #7a6e62;
+            margin-top: 0.2rem;
+        }
+
+        /* ── PRODUCTS ── */
+        .products-section {
+            padding: 2rem 1.5rem 3rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .product-card {
+            background: var(--warm-white);
+            border: 1px solid #e0d8cc;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.25s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(107, 45, 62, 0.12);
+        }
+
+        .product-img {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            background: linear-gradient(135deg, #e8d5c4 0%, #d4c5b0 50%, #c8b89a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            position: relative;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: var(--terracotta);
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            padding: 0.25rem 0.6rem;
+            border-radius: 4px;
+        }
+
+        .product-info {
+            padding: 1rem 1.1rem 1.2rem;
+        }
+
+        .product-category {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--sage);
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+        }
+
+        .product-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.05rem;
+            color: var(--dark-brown);
+            margin-bottom: 0.4rem;
+            line-height: 1.3;
+        }
+
+        .product-desc {
+            font-size: 0.82rem;
+            color: #7a6e62;
+            margin-bottom: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .product-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .product-price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--burgundy);
+        }
+
+        .product-price span {
+            font-size: 0.8rem;
+            font-weight: 400;
+            color: #7a6e62;
+        }
+
+        .btn-buy {
+            background: var(--sage);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            cursor: pointer;
+            transition: background 0.2s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .btn-buy:hover { background: #627058; }
+
+        /* ── GALLERY ── */
+        .gallery-section {
+            background: var(--light-sage);
+            padding: 2.5rem 1.5rem;
+        }
+
+        .gallery-inner {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4px;
+        }
+
+        .gallery-item {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #e8d5c4, #d4b896);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            cursor: pointer;
+            overflow: hidden;
+            transition: opacity 0.2s;
+        }
+
+        .gallery-item:hover { opacity: 0.85; }
+
+        .gallery-item:nth-child(1) { background: linear-gradient(135deg, #f0e0d0, #c8a87a); }
+        .gallery-item:nth-child(2) { background: linear-gradient(135deg, #dce8d8, #9ab88a); }
+        .gallery-item:nth-child(3) { background: linear-gradient(135deg, #f0dce0, #c89898); }
+        .gallery-item:nth-child(4) { background: linear-gradient(135deg, #e8e0d0, #b8a880); }
+        .gallery-item:nth-child(5) { background: linear-gradient(135deg, #d8e8e0, #88b0a0); }
+        .gallery-item:nth-child(6) { background: linear-gradient(135deg, #f0e8d0, #c0a060); }
+        .gallery-item:nth-child(7) { background: linear-gradient(135deg, #e0d0e8, #9880b8); }
+        .gallery-item:nth-child(8) { background: linear-gradient(135deg, #e8d8d0, #b88870); }
+        .gallery-item:nth-child(9) { background: linear-gradient(135deg, #d8e0e8, #7890b0); }
+
+        .gallery-cta {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+
+        /* ── ABOUT ── */
+        .about-section {
+            padding: 3rem 1.5rem;
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-text {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: #4a3f35;
+            font-style: italic;
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 1.5rem;
+        }
+
+        .tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+
+        .tag {
+            background: var(--light-sage);
+            color: var(--sage);
+            border: 1px solid var(--sage);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        /* ── CONTACT ── */
+        .contact-section {
+            background: var(--burgundy);
+            color: var(--cream);
+            padding: 3rem 1.5rem;
+            text-align: center;
+        }
+
+        .contact-section .section-title { color: var(--cream); }
+        .contact-section .section-subtitle { color: #c4a8a8; }
+        .contact-section .section-divider { background: var(--gold); }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .contact-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.8rem 1.6rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.2s;
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: white;
+        }
+
+        .btn-whatsapp:hover { background: #1da851; }
+
+        .btn-instagram {
+            background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+            color: white;
+        }
+
+        .btn-instagram:hover { opacity: 0.88; }
+
+        .btn-email {
+            background: var(--gold);
+            color: var(--dark-brown);
+        }
+
+        .btn-email:hover { background: #b8943a; color: white; }
+
+        /* ── FOOTER ── */
+        footer {
+            background: var(--dark-brown);
+            color: #a09080;
+            text-align: center;
+            padding: 1.2rem;
+            font-size: 0.8rem;
+        }
+
+        footer a { color: var(--terracotta); text-decoration: none; }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 600px) {
+            .profile-name { font-size: 1.5rem; }
+            .products-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
+            .gallery-grid { gap: 2px; }
+            .nav-links { display: none; }
+        }
+
+        @media (max-width: 400px) {
+            .products-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <a href="#" class="nav-logo">✂️ Arranca Papeles</a>
+        <ul class="nav-links">
+            <li><a href="#productos">Productos</a></li>
+            <li><a href="#galeria">Galería</a></li>
+            <li><a href="#nosotros">Nosotros</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO / PERFIL -->
+    <section class="profile-hero">
+        <div class="profile-avatar">✂️</div>
+        <h1 class="profile-name">Arranca Papeles</h1>
+        <p class="profile-handle">@arrancapapeles · Instagram</p>
+
+        <div class="profile-stats">
+            <div class="stat">
+                <span class="stat-number">107</span>
+                <span class="stat-label">publicaciones</span>
+            </div>
+            <div class="stat">
+                <span class="stat-number">1.885</span>
+                <span class="stat-label">seguidores</span>
+            </div>
+            <div class="stat">
+                <span class="stat-number">+50</span>
+                <span class="stat-label">obras creadas</span>
+            </div>
+        </div>
+
+        <p class="profile-bio">
+            Encontrar en el <strong>Collage analógico</strong> una forma de expresión,
+            rebeldía y de meditación activa 🪡🍂<br>
+            Técnica mixta · Papel cortado · Arte original
+        </p>
+
+        <div class="profile-buttons">
+            <a href="#productos" class="btn-primary-custom">
+                <i class="fas fa-shopping-bag"></i> Ver productos
+            </a>
+            <a href="#contacto" class="btn-outline-custom">
+                <i class="fab fa-whatsapp"></i> Consultar
+            </a>
+        </div>
+    </section>
+
+    <!-- CATEGORÍAS -->
+    <section class="categories" id="categorias">
+        <h2 class="section-title">¿Qué encontrás acá?</h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle">Todo hecho a mano con amor y tijeras</p>
+
+        <div class="cat-grid">
+            <a href="#obras" class="cat-card">
+                <span class="cat-icon">🎨</span>
+                <span class="cat-name">Obras originales</span>
+                <span class="cat-count">Collages únicos</span>
+            </a>
+            <a href="#calendarios" class="cat-card">
+                <span class="cat-icon">📅</span>
+                <span class="cat-name">Calendarios 2026</span>
+                <span class="cat-count">Edición limitada</span>
+            </a>
+            <a href="#libros" class="cat-card">
+                <span class="cat-icon">📖</span>
+                <span class="cat-name">Libros & Guías</span>
+                <span class="cat-count">Inspiración collage</span>
+            </a>
+            <a href="#talleres" class="cat-card">
+                <span class="cat-icon">✂️</span>
+                <span class="cat-name">Talleres</span>
+                <span class="cat-count">Online y presencial</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- PRODUCTOS DESTACADOS -->
+    <section class="products-section" id="productos">
+        <h2 class="section-title">Productos destacados</h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle">Cada pieza es única e irrepetible</p>
+
+        <div class="products-grid" id="obras">
+
+            <!-- Producto 1 -->
+            <div class="product-card">
+                <div class="product-img">
+                    🌻
+                    <span class="product-badge">Disponible</span>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Obra original</span>
+                    <h3 class="product-name">Girasol y Fragmentos</h3>
+                    <p class="product-desc">Collage analógico sobre cartón. Flores, papeles vintage y texturas mixtas. 30×40 cm.</p>
+                    <div class="product-footer">
+                        <div class="product-price">$8.500 <span>ARS</span></div>
+                        <a href="#contacto" class="btn-buy"><i class="fab fa-whatsapp"></i> Pedir</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Producto 2 -->
+            <div class="product-card" id="calendarios">
+                <div class="product-img" style="background: linear-gradient(135deg, #d0e8d8, #7ab09a);">
+                    📅
+                    <span class="product-badge" style="background: var(--sage);">Nuevo 2026</span>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Calendario</span>
+                    <h3 class="product-name">Calendario de Collage 2026</h3>
+                    <p class="product-desc">12 láminas originales. Una composición distinta por mes. Ideal para regalar o decorar.</p>
+                    <div class="product-footer">
+                        <div class="product-price">$12.000 <span>ARS</span></div>
+                        <a href="#contacto" class="btn-buy"><i class="fab fa-whatsapp"></i> Pedir</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Producto 3 -->
+            <div class="product-card" id="libros">
+                <div class="product-img" style="background: linear-gradient(135deg, #f0d8e0, #c87898);">
+                    📖
+                    <span class="product-badge" style="background: var(--burgundy);">PDF + Impreso</span>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Libro / Guía</span>
+                    <h3 class="product-name">La Inspiración del Collage</h3>
+                    <p class="product-desc">Guía práctica para empezar en el collage analógico. Técnicas, materiales y proceso creativo.</p>
+                    <div class="product-footer">
+                        <div class="product-price">$6.000 <span>ARS</span></div>
+                        <a href="#contacto" class="btn-buy"><i class="fab fa-whatsapp"></i> Pedir</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Producto 4 -->
+            <div class="product-card">
+                <div class="product-img" style="background: linear-gradient(135deg, #e8e0c8, #b8a060);">
+                    🐇
+                    <span class="product-badge" style="background: var(--gold); color: var(--dark-brown);">Único</span>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Obra original</span>
+                    <h3 class="product-name">Bestiario de Papel</h3>
+                    <p class="product-desc">Serie de collages con animales y figuras recortadas. Técnica mixta sobre papel acuarela.</p>
+                    <div class="product-footer">
+                        <div class="product-price">$7.200 <span>ARS</span></div>
+                        <a href="#contacto" class="btn-buy"><i class="fab fa-whatsapp"></i> Pedir</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Producto 5 -->
+            <div class="product-card" id="talleres">
+                <div class="product-img" style="background: linear-gradient(135deg, #d8e0e8, #7890c0);">
+                    ✂️
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Taller online</span>
+                    <h3 class="product-name">Taller Introductorio de Collage</h3>
+                    <p class="product-desc">2 horas en vivo. Materiales básicos, técnicas y tu primera obra terminada.</p>
+                    <div class="product-footer">
+                        <div class="product-price">$4.500 <span>ARS</span></div>
+                        <a href="#contacto" class="btn-buy"><i class="fab fa-whatsapp"></i> Inscribirse</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Producto 6 -->
+            <div class="product-card">
+                <div class="product-img" style="background: linear-gradient(135deg, #e0d0e0, #9878b0);">
+                    🎁
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Obra por encargo</span>
+                    <h3 class="product-name">Collage personalizado</h3>
+                    <p class="product-desc">Creamos un collage a tu medida. Ideal para regalos especiales, cumpleaños o fechas únicas.</p>
+                    <div class="product-footer">
+                        <div class="product-price">Consultar</div>
+                        <a href="#contacto" class="btn-buy"><i class="fab fa-whatsapp"></i> Consultar</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- GALERÍA -->
+    <section class="gallery-section" id="galeria">
+        <div class="gallery-inner">
+            <h2 class="section-title">Galería</h2>
+            <div class="section-divider"></div>
+            <p class="section-subtitle">Algunas obras recientes de @arrancapapeles</p>
+
+            <div class="gallery-grid">
+                <div class="gallery-item">🌻</div>
+                <div class="gallery-item">✂️</div>
+                <div class="gallery-item">🐇</div>
+                <div class="gallery-item">📖</div>
+                <div class="gallery-item">🌿</div>
+                <div class="gallery-item">🎨</div>
+                <div class="gallery-item">🦋</div>
+                <div class="gallery-item">🌙</div>
+                <div class="gallery-item">🐚</div>
+            </div>
+
+            <div class="gallery-cta">
+                <a href="https://www.instagram.com/arrancapapeles" target="_blank" class="btn-primary-custom" style="margin-top: 0.5rem;">
+                    <i class="fab fa-instagram"></i> Ver más en Instagram
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- NOSOTROS -->
+    <section class="about-section" id="nosotros">
+        <h2 class="section-title">Sobre el proyecto</h2>
+        <div class="section-divider"></div>
+        <p class="about-text">
+            "Encontrar en el Collage analógico una forma de expresión,<br>
+            rebeldía y de meditación activa."
+        </p>
+        <p style="color: #4a3f35; font-size: 0.95rem; margin-bottom: 1.5rem; line-height: 1.7;">
+            Arranca Papeles nació del amor por el papel, las tijeras y las imágenes que cuentan historias.
+            Cada obra es un proceso de búsqueda y descubrimiento — sin bocetos, sin computadora,
+            solo manos, intuición y capas de papel.
+        </p>
+        <div class="tag-list">
+            <span class="tag">#CollageAnalógico</span>
+            <span class="tag">#HechoAMano</span>
+            <span class="tag">#Arte</span>
+            <span class="tag">#PapelYTijeras</span>
+            <span class="tag">#ArteMixto</span>
+            <span class="tag">#Mindfulness</span>
+            <span class="tag">#Argentina</span>
+        </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section class="contact-section" id="contacto">
+        <h2 class="section-title">¿Te interesa algo?</h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle">Escribime y te cuento disponibilidad, envíos y precios</p>
+
+        <div class="contact-links">
+            <a href="https://wa.me/5491100000000?text=Hola!%20Vi%20tu%20página%20y%20quiero%20consultar%20sobre%20tus%20collages%20🎨"
+               target="_blank" class="contact-btn btn-whatsapp">
+                <i class="fab fa-whatsapp"></i> WhatsApp
+            </a>
+            <a href="https://www.instagram.com/arrancapapeles" target="_blank" class="contact-btn btn-instagram">
+                <i class="fab fa-instagram"></i> Instagram
+            </a>
+            <a href="mailto:arrancapapeles@gmail.com" class="contact-btn btn-email">
+                <i class="fas fa-envelope"></i> Email
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 · <strong>Arranca Papeles</strong> · Collage Analógico ✂️ ·
+            <a href="https://www.instagram.com/arrancapapeles" target="_blank">@arrancapapeles</a>
+        </p>
+    </footer>
+
+</body>
+</html>
